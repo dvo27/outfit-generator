@@ -1,8 +1,6 @@
 "use client";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import { useSession, signOut } from "next-auth/react";
 import Image from "next/image";
 import {
   Sidebar,
@@ -14,21 +12,14 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarHeader,
-  SidebarFooter,
 } from "@/components/ui/sidebar";
 import { Atom, DoorClosed, Bookmark, Settings, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 
 export default function AppSidebar() {
-  const { data: session } = useSession();
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const pathname = usePathname();
-
-  // Hide sidebar on login page
-  if (pathname === "/api/auth/signin" || !session) {
-    return null;
-  }
 
   const toggleMobileSidebar = () => {
     setIsMobileOpen(!isMobileOpen);
@@ -114,29 +105,6 @@ export default function AppSidebar() {
             </SidebarGroup>
           </SidebarContent>
 
-          <SidebarFooter className="p-4">
-            {session?.user && (
-              <div className="flex items-center gap-2">
-                <Avatar className="h-8 w-8">
-                  <AvatarImage src={session.user.image || ""} />
-                  <AvatarFallback>{session.user.name?.[0]}</AvatarFallback>
-                </Avatar>
-                <div className="flex-1 min-w-0">
-                  <div className="text-sm font-medium truncate">
-                    {session.user.name}
-                  </div>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => signOut()}
-                    className="h-auto p-0 text-xs text-gray-500 hover:text-gray-700"
-                  >
-                    Sign out
-                  </Button>
-                </div>
-              </div>
-            )}
-          </SidebarFooter>
         </Sidebar>
       </div>
 
@@ -201,29 +169,6 @@ export default function AppSidebar() {
           </nav>
         </div>
 
-        {session?.user && (
-          <div className="absolute bottom-4 left-4 right-4">
-            <div className="flex items-center gap-2 p-2 bg-gray-50 rounded-md">
-              <Avatar className="h-8 w-8">
-                <AvatarImage src={session.user.image || ""} />
-                <AvatarFallback>{session.user.name?.[0]}</AvatarFallback>
-              </Avatar>
-              <div className="flex-1 min-w-0">
-                <div className="text-sm font-medium truncate">
-                  {session.user.name}
-                </div>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => signOut()}
-                  className="h-auto p-0 text-xs text-gray-500 hover:text-gray-700"
-                >
-                  Sign out
-                </Button>
-              </div>
-            </div>
-          </div>
-        )}
       </div>
     </>
   );

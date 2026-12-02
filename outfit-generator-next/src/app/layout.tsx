@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
-import Providers from "@/components/Providers";
 import Sidebar from "@/components/AppSidebar";
 import { SidebarProvider } from "@/components/ui/sidebar";
 
@@ -37,16 +36,14 @@ export default function RootLayout({
       <body
         className={`${inter.className} antialiased m-0 p-0`}
       >
-        <Providers>
-          <SidebarProvider>
-            <div className="flex min-h-screen w-full gap-0 overflow-hidden">
-              <Sidebar />
-              <main className="flex-1 w-full lg:ml-0 transition-all duration-300 p-0 m-0">
-                {children}
-              </main>
-            </div>
-          </SidebarProvider>
-        </Providers>
+        <SidebarProvider>
+          <div className="flex min-h-screen w-full gap-0 overflow-hidden">
+            <Sidebar />
+            <main className="flex-1 w-full lg:ml-0 transition-all duration-300 p-0 m-0">
+              {children}
+            </main>
+          </div>
+        </SidebarProvider>
       </body>
     </html>
   );

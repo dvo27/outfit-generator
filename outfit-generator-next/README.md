@@ -1,6 +1,6 @@
-# Outfit Generator with ETL Integration
+# Outfit Generator
 
-A modern outfit generator built with Next.js, React, and Tailwind CSS, featuring ETL (Extract, Transform, Load) capabilities for data engineering workflows.
+A browser-based outfit generator built with Next.js, React, and Tailwind CSS.
 
 ## Features
 
@@ -12,12 +12,9 @@ A modern outfit generator built with Next.js, React, and Tailwind CSS, featuring
 - Animated upload success alerts
 - Add more clothes functionality
 
-### ETL & Data Engineering Features
-- **Extract**: Image metadata extraction, user behavior tracking, outfit preferences
-- **Transform**: Image processing, data normalization, analytics aggregation
-- **Load**: Database storage, analytics dashboard, recommendation engine
+Uploaded clothing images stay in browser memory and are cleared when the page is refreshed. The app currently has no sign-in or database requirement.
 
-## ETL Integration Plan
+## Possible future ETL work (not implemented)
 
 ### 1. Data Extraction Layer
 - Extract image metadata (dimensions, file size, format)
@@ -47,20 +44,6 @@ A modern outfit generator built with Next.js, React, and Tailwind CSS, featuring
 - React Dropzone for file uploads
 - Browser Image Compression
 
-### Backend & ETL
-- Node.js/Express API routes
-- PostgreSQL for primary database
-- Redis for caching
-- Prisma ORM for database management
-- JWT for authentication
-- Multer for file handling
-
-### Data Engineering Tools
-- Apache Airflow for ETL orchestration
-- Pandas for data manipulation
-- NumPy for numerical operations
-- Matplotlib/Plotly for data visualization
-
 ## Project Structure
 
 ```
@@ -69,16 +52,7 @@ outfit-generator-next/
 │   ├── app/                    # Next.js app router
 │   ├── components/             # React components
 │   ├── lib/                    # Utility functions
-│   ├── etl/                    # ETL pipelines
-│   │   ├── extractors/         # Data extraction logic
-│   │   ├── transformers/       # Data transformation logic
-│   │   ├── loaders/           # Data loading logic
-│   │   └── pipelines/         # Complete ETL workflows
-│   ├── api/                    # API routes
 │   └── types/                  # TypeScript type definitions
-├── prisma/                     # Database schema and migrations
-├── etl-scripts/               # Standalone ETL scripts
-└── analytics/                 # Data visualization dashboards
 ```
 
 ## Getting Started
@@ -88,23 +62,14 @@ outfit-generator-next/
 npm install
 ```
 
-2. Set up the database:
-```bash
-npx prisma generate
-npx prisma db push
-```
-
-3. Run the development server:
+2. Run the development server:
 ```bash
 npm run dev
 ```
 
-4. Start ETL processes:
-```bash
-npm run etl:start
-```
+3. Open http://localhost:3000. No OAuth credentials or database setup is needed.
 
-## ETL Workflows
+## Possible future ETL workflows (not implemented)
 
 ### Daily Data Pipeline
 1. Extract user interaction data

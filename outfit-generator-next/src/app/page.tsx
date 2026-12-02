@@ -4,7 +4,6 @@ import Image from "next/image";
 import imageCompression from "browser-image-compression";
 import { useDropzone } from "react-dropzone";
 import { motion, AnimatePresence } from "framer-motion";
-import { useSession, signOut, signIn } from "next-auth/react";
 
 // TODO:
 
@@ -30,7 +29,6 @@ import { useSession, signOut, signIn } from "next-auth/react";
 // - Add onboarding feature?
 
 export default function Home() {
-  const { data: session, status } = useSession();
   const [shirts, inputShirts] = useState<{ file: File; url: string }[]>([]);
   const [pants, inputPants] = useState<{ file: File; url: string }[]>([]);
   const [displayedShirt, setDisplayedShirt] = useState<{ file: File; url: string } | null>(null);
@@ -229,41 +227,6 @@ export default function Home() {
       "image/jpeg": [".jpg", ".jpeg"],
     },
   });
-
-  // Show loading state
-  if (status === "loading") {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-xl">Loading...</div>
-      </div>
-    );
-  }
-
-  // Show sign-in page if not authenticated
-  if (status === "unauthenticated") {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="max-w-md w-full space-y-8">
-          <div>
-            <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-              Welcome to Alphet Generator
-            </h2>
-            <p className="mt-2 text-center text-sm text-gray-600">
-              Please sign in to continue
-            </p>
-          </div>
-          <div className="mt-8 space-y-6">
-            <button
-              onClick={() => signIn("google")}
-              className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
-            >
-              Sign in with Google
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   // Page:
   return (
