@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "better-ui": {
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "computedHash": "e9e9bedb426428a6f9d86927b77f14b6acc3d348a7ec9552c071bc2bfb39ca65",
+      "skillPath": "skills/better-ui/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

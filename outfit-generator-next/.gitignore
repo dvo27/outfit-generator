@@ -45,3 +45,6 @@ next-env.d.ts
 # database backups
 *.backup
 db_cluster-*.backup
+
+# agentic work
+.agents/
